@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Naa 🖤</title>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0816;--bg2:#1c0f2b;--card:#21122f;--pink:#ff8fc7;--lav:#c9a7ff;--text:#f3e9ff;--muted:#a995c4;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;display:flex;align-items:center;justify-content:center;overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky span{position:absolute;color:var(--lav);opacity:.5;animation:tw 4s infinite ease-in-out}
+@keyframes tw{50%{opacity:.1;transform:scale(.7)}}
+.bat{animation:fly 14s linear infinite;font-size:22px;opacity:.6}
+@keyframes fly{from{transform:translateX(-10vw)}to{transform:translateX(110vw) translateY(-40px)}}
+main{position:relative;z-index:1;width:100%;max-width:560px;padding:24px}
+.card{background:linear-gradient(160deg,var(--card),#150b21);border:1px solid #4a2d6b;border-radius:24px;padding:34px 26px;text-align:center;box-shadow:0 0 40px #b36bff30,inset 0 0 30px #ff8fc710;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-family:'Pirata One','Georgia',serif;font-weight:400;font-size:clamp(40px,11vw,60px);margin:8px 0;color:var(--pink);text-shadow:0 0 18px #ff8fc760;line-height:1.05}
+h2{font-family:'Pirata One','Georgia',serif;font-weight:400;font-size:clamp(26px,7vw,34px);margin:10px 0 24px;line-height:1.2}
+p{line-height:1.5;margin:10px 0}
+.sub{color:var(--muted);font-style:italic}
+.big{font-size:54px;margin:0}
+button{font:inherit;font-weight:600;cursor:pointer;margin:6px;padding:12px 22px;border-radius:999px;border:1px solid var(--pink);background:transparent;color:var(--text);transition:.25s}
+button:hover,button:focus-visible{background:var(--pink);color:#2a0f3a;box-shadow:0 0 18px #ff8fc780;outline:none}
+button.main{background:var(--pink);color:#2a0f3a}
+.bar{height:6px;border-radius:9px;background:#3a2356;margin:0 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--pink));transition:width .5s}
+.count{color:var(--muted);font-size:16px;letter-spacing:.15em;text-transform:uppercase}
+.react{min-height:28px;color:var(--pink);font-style:italic;margin-top:14px}
+.poem{text-align:left}
+.poem p{opacity:0;animation:in 1s ease forwards;margin:0 0 4px}
+.poem .st{margin-bottom:18px}
+.sign{text-align:right;color:var(--pink);font-style:italic;margin-top:22px}
+a{color:var(--lav)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<main id="app"></main>
+<script>
+var sky=document.getElementById('sky'),i,s;
+for(i=0;i<28;i++){s=document.createElement('span');s.textContent=i%3?'✦':'♡';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDelay=Math.random()*4+'s';sky.appendChild(s)}
+for(i=0;i<3;i++){s=document.createElement('span');s.className='bat';s.textContent='🦇';s.style.top=(8+i*22)+'%';s.style.animationDelay=(i*-5)+'s';s.style.animationDuration=(12+i*4)+'s';sky.appendChild(s)}
+
+var Q=[
+{q:'Ready for a little birthday mischief, Naa?',a:['Always 🖤','Tell me more'],r:'Perfect. Let’s begin…'},
+{q:'Be honest: was this year with Kevin a great one?',a:['Yes, a great one','The best so far'],r:'Kevin is smiling like a fool right now.'},
+{q:'Did he make you laugh this year?',a:['Constantly','Sometimes, okay'],r:'Mission accomplished.'},
+{q:'Pick your favorite kind of date.',a:['Cozy night in','A little adventure','Anything with him'],r:'Noted, with a tiny bat-shaped bookmark.'},
+{q:'Did Kevin change you, even a little?',a:['A little','More than I admit'],r:'You changed him too, more than you know.'},
+{q:'Do you think the two of you make a good team?',a:['Yes','The best team'],r:'Agreed. Unanimously.'},
+{q:'Is Kevin sweet, deep down?',a:['So sweet','Sweet and silly'],r:'He’s blushing. Don’t tell him I said so.'},
+{q:'Would you like more quiet, candlelit moments together?',a:['Yes please','Obviously'],r:'Candles: ordered.'},
+{q:'Would you like to spend more time with Kevin this year?',a:['Yes, more time 🖤','Yes, all the time'],r:'That’s all he wanted to hear.'},
+{q:'Last one: are you ready for your surprise?',a:['I’m ready','Show me now'],r:'Close your eyes for one second…'}
+];
+var app=document.getElementById('app'),n=0;
+
+function intro(){
+app.innerHTML='<div class="card"><p class="big">🦇🎂🖤</p><p class="count">a little note for</p><h1>Happy Birthday, Naa</h1><p>Today the moon is a little brighter, the night a little softer, and it’s all because it’s your day.</p><p class="sub">Before your surprise, I have ten tiny questions for you.</p><button class="main" id="go">Begin ✦</button></div>';
+document.getElementById('go').onclick=function(){n=0;ask()}}
+
+function ask(){
+var d=Q[n],h='<div class="card"><div class="bar"><i style="width:'+(n/10*100)+'%"></i></div><p class="count">Question '+(n+1)+' of 10</p><h2>'+d.q+'</h2><div id="opts"></div><p class="react" id="re"></p></div>';
+app.innerHTML=h;
+var o=document.getElementById('opts');
+d.a.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){pick(d)};o.appendChild(b)})}
+
+function pick(d){
+document.getElementById('opts').className='hide';
+document.getElementById('re').textContent=d.r;
+document.querySelector('.bar i').style.width=((n+1)/10*100)+'%';
+setTimeout(function(){n++;n<10?ask():ready()},1300)}
+
+function ready(){
+app.innerHTML='<div class="card"><p class="big">🌙✨</p><h1>All answered</h1><p>Naa, thank you for being honest with me. Your surprise is waiting.</p><button class="main" id="open">Open your surprise 🖤</button></div>';
+document.getElementById('open').onclick=poem}
+
+function poem(){
+var st=[
+['I wasn’t looking for a spell, a star, a sign,','then you walked in and the whole night felt like mine.','You softened every sharp edge I had grown,','and showed me I was never meant to be alone.'],
+['You taught me gentle things I’d never known,','how a quiet evening can feel like a home.','And somewhere in the middle of a year,','I changed, because you were standing near.'],
+['Maybe I changed you too, in small ways,','a laugh, a late-night text, a brighter day.','Two odd hearts, both a little dark and sweet,','finding in each other somewhere to meet.'],
+['So here is my promise on your birthday night:','I’ll make up for every moment I got wrong, and make it right.','More time, more candles, more of me and you,','more of every small thing that you do.'],
+['You are my favorite chapter, my moonlit grace,','and I would pick you in any time or place.','Happy birthday, my love. You’re perfect to me,','and this is only the start of what we’ll be.']];
+var h='<div class="card"><p class="big">🖤🕯️🖤</p><h1>For Naa</h1><div class="poem" id="pm">',k=0;
+st.forEach(function(S){h+='<div class="st">';S.forEach(function(l){h+='<p style="animation-delay:'+(k*1.1+.5)+'s">'+l+'</p>';k++});h+='</div>'});
+h+='</div><p class="sign" style="opacity:0;animation:in 1s ease '+(k*1.1+1)+'s forwards">Happy Birthday, Naa.<br>Forever yours, Kevin 🦇♡</p><p class="sub" style="opacity:0;animation:in 1s ease '+(k*1.1+2)+'s forwards;font-size:17px">Press play on our song: <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Ed+Sheeran+Perfect">Ed Sheeran, “Perfect”</a></p></div>';
+app.innerHTML=h;window.scrollTo(0,0)}
+intro();
+</script>
+</body>
+</html>
